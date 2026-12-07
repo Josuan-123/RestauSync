@@ -1,0 +1,36 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page import="com.example.gestion_restaurant.util.Html, com.example.gestion_restaurant.security.Csrf" %>
+<%
+    String _appContext = request.getContextPath();
+    String _appUser = (String) session.getAttribute("pseudo");
+    String _appActive = (String) request.getAttribute("activeNav");
+    if (_appActive == null) _appActive = "";
+%>
+<header class="app-header">
+    <nav class="app-navbar" aria-label="Navigation principale">
+        <a class="app-brand" href="<%= _appContext %>/Dashboard" aria-label="Accueil Maison et Fourchette">
+            <span class="brand-mark"><i class="ri-restaurant-2-line"></i></span>
+            <span class="brand-copy"><strong>Maison <em>&amp;</em> Fourchette</strong><small>GESTION DE RESTAURANT</small></span>
+        </a>
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir la navigation"><i class="ri-menu-3-line"></i></button>
+        <div class="primary-nav" id="primary-nav">
+            <a class="nav-link <%= "dashboard".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Dashboard" data-label="Tableau de bord" title="Tableau de bord"><i class="ri-home-5-line"></i><span>Tableau de bord</span></a>
+            <a class="nav-link <%= "clients".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Clients" data-label="Clients" title="Clients"><i class="ri-user-heart-line"></i><span>Clients</span></a>
+            <a class="nav-link <%= "team".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Employees" data-label="&#201;quipe" title="&#201;quipe"><i class="ri-team-line"></i><span>&#201;quipe</span></a>
+            <a class="nav-link <%= "tables".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Tables" data-label="Tables" title="Tables"><i class="ri-layout-grid-line"></i><span>Tables</span></a>
+            <a class="nav-link <%= "reservations".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Reservations" data-label="R&#233;servations" title="R&#233;servations"><i class="ri-calendar-check-line"></i><span>R&#233;servations</span></a>
+            <a class="nav-link <%= "menu".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Carte" data-label="La carte" title="La carte"><i class="ri-book-open-line"></i><span>La carte</span></a>
+            <a class="nav-link <%= "orders".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Commandes" data-label="Commandes" title="Commandes"><i class="ri-receipt-line"></i><span>Commandes</span></a>
+            <a class="nav-link <%= "reports".equals(_appActive) ? "is-active" : "" %>" href="<%= _appContext %>/Rapports" data-label="Rapports" title="Rapports"><i class="ri-bar-chart-box-line"></i><span>Rapports</span></a>
+        </div>
+        <div class="nav-user">
+            <button class="icon-button theme-toggle" type="button" id="theme-button" title="Changer le thème" aria-label="Activer le mode sombre"><i class="ri-moon-line"></i></button>
+            <span class="nav-user-avatar"><%= Html.escape(_appUser == null || _appUser.isEmpty() ? "?" : _appUser.substring(0, 1).toUpperCase()) %></span>
+            <span class="nav-user-name"><%= Html.escape(_appUser) %></span>
+            <form class="logout-form" action="<%= _appContext %>/logout" method="post">
+                <input type="hidden" name="_csrf" value="<%= Csrf.token(session) %>">
+                <button class="icon-button logout-button" type="submit" title="D&#233;connexion" aria-label="Se d&#233;connecter"><i class="ri-logout-box-r-line"></i></button>
+            </form>
+        </div>
+    </nav>
+</header>

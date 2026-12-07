@@ -1,0 +1,1 @@
+npx expo start --go --lan --port 8082

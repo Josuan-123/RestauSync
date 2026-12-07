@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Maison & Fourchette",
+    "slug": "maison-fourchette-client",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "maisonfourchette",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "mg.maisonfourchette.client",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "L’application recherche automatiquement le serveur du restaurant sur le Wi-Fi local.",
+        "NSBonjourServices": ["_restaurant._tcp"]
+      }
+    },
+    "android": {
+      "package": "mg.maisonfourchette.client",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+        "android.permission.ACCESS_LOCAL_NETWORK"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#111713"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}
